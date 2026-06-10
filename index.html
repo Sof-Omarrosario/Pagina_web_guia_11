@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRS — Especificaciones de Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <span class="nav-logo">SRS<span class="dot">.</span>doc</span>
+      <ul class="nav-links">
+        <li><a href="#que-es">Qué es</a></li>
+        <li><a href="#definiciones">Definiciones</a></li>
+        <li><a href="#estructura">Estructura</a></li>
+        <li><a href="#ejemplo">Ejemplo</a></li>
+        <li><a href="#atributos">Atributos</a></li>
+      </ul>
+      <button class="nav-cta" onclick="document.getElementById('ejemplo').scrollIntoView({behavior:'smooth'})">Ver Ejemplo →</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="badge">IEEE Std 830</span>
+        <span class="badge badge-outline">Análisis de Sistemas</span>
+      </div>
+      <h1 class="hero-title">
+        Especificaciones<br />
+        <span class="hero-title-accent">de Software</span>
+      </h1>
+      <p class="hero-subtitle">
+        El documento que convierte ideas en software real.<br />
+        Todo lo que necesitas saber sobre SRS, requisitos y análisis.
+      </p>
+      <div class="hero-terminal" id="heroTerminal">
+        <div class="terminal-header">
+          <span class="t-btn t-red"></span>
+          <span class="t-btn t-yellow"></span>
+          <span class="t-btn t-green"></span>
+          <span class="t-title">srs_intro.txt</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="t-prompt">$</span> <span id="typewriter"></span><span class="cursor">|</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Explorar</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- WHAT IS SRS -->
+  <section class="section" id="que-es">
+    <div class="container">
+      <div class="section-label">01 / Concepto</div>
+      <h2 class="section-title">¿Qué es un SRS?</h2>
+      <div class="two-col">
+        <div class="col-text">
+          <p>
+            Una <strong>Especificación de Requisitos de Software</strong> (SRS, del inglés
+            <em>Software Requirements Specification</em>) es el documento central que define,
+            de manera precisa y verificable, qué debe hacer un sistema de software: sus
+            funciones, restricciones, comportamiento e interfaces.
+          </p>
+          <p>
+            Actúa como contrato técnico entre el equipo de desarrollo y los stakeholders.
+            Cuando está bien escrito, elimina la ambigüedad y sirve como hoja de ruta
+            durante todo el ciclo de vida del proyecto.
+          </p>
+          <blockquote class="pull-quote">
+            "Un SRS bien escrito es la diferencia entre construir el sistema correcto
+            y construir el sistema <em>correctamente</em>."
+          </blockquote>
+        </div>
+        <div class="col-cards">
+          <div class="info-card">
+            <span class="card-icon">📋</span>
+            <h3>Propósito</h3>
+            <p>Comunicar entre cliente y equipo técnico qué debe lograr el software.</p>
+          </div>
+          <div class="info-card">
+            <span class="card-icon">🔍</span>
+            <h3>Estándar</h3>
+            <p>Basado en IEEE Std 830-1998, el estándar internacional para SRS.</p>
+          </div>
+          <div class="info-card">
+            <span class="card-icon">⚡</span>
+            <h3>Impacto</h3>
+            <p>Reduce errores costosos, retrabajos y malentendidos en el desarrollo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEFINICIONES -->
+  <section class="section section-dark" id="definiciones">
+    <div class="container">
+      <div class="section-label">02 / Glosario</div>
+      <h2 class="section-title">Definiciones Clave</h2>
+      <p class="section-desc">Los términos fundamentales que toda especificación de software debe dominar.</p>
+      <div class="definitions-grid">
+
+        <div class="def-card" data-term="REQ">
+          <div class="def-tag">REQ-001</div>
+          <h3>Requisito</h3>
+          <p>Condición o capacidad que un sistema debe cumplir para satisfacer un contrato, estándar, especificación u otro documento formalmente impuesto.</p>
+          <div class="def-types">
+            <span class="chip chip-blue">Funcional</span>
+            <span class="chip chip-purple">No funcional</span>
+          </div>
+        </div>
+
+        <div class="def-card" data-term="REQ-F">
+          <div class="def-tag">REQ-002</div>
+          <h3>Requisito Funcional</h3>
+          <p>Describe <em>qué hace</em> el sistema: acciones, cálculos, transformaciones de datos y procesos de negocio que el software debe ejecutar.</p>
+          <div class="def-example">
+            <span class="chip chip-green">Ejemplo</span>
+            <code>"El sistema debe permitir registrar usuarios con correo y contraseña."</code>
+          </div>
+        </div>
+
+        <div class="def-card" data-term="REQ-NF">
+          <div class="def-tag">REQ-003</div>
+          <h3>Requisito No Funcional</h3>
+          <p>Describe <em>cómo lo hace</em>: rendimiento, seguridad, usabilidad, disponibilidad y otras características de calidad del sistema.</p>
+          <div class="def-example">
+            <span class="chip chip-orange">Ejemplo</span>
+            <code>"El sistema debe responder en menos de 2 segundos bajo carga normal."</code>
+          </div>
+        </div>
+
+        <div class="def-card" data-term="STKHLD">
+          <div class="def-tag">REQ-004</div>
+          <h3>Stakeholder</h3>
+          <p>Persona u organización que tiene influencia, interés o es afectada por el sistema de software. Incluye clientes, usuarios finales, desarrolladores y patrocinadores.</p>
+        </div>
+
+        <div class="def-card" data-term="UC">
+          <div class="def-tag">REQ-005</div>
+          <h3>Caso de Uso</h3>
+          <p>Descripción de la interacción entre un actor (usuario o sistema externo) y el software para lograr un objetivo concreto. Base de los requisitos funcionales.</p>
+        </div>
+
+        <div class="def-card" data-term="SCOPE">
+          <div class="def-tag">REQ-006</div>
+          <h3>Alcance (Scope)</h3>
+          <p>Límites del sistema: qué está dentro y qué está fuera. Un alcance mal definido es la causa número uno de fracaso en proyectos de software.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTRUCTURA SRS -->
+  <section class="section" id="estructura">
+    <div class="container">
+      <div class="section-label">03 / Estructura</div>
+      <h2 class="section-title">Anatomía de un SRS</h2>
+      <p class="section-desc">Un documento SRS según IEEE 830 se organiza en secciones específicas que garantizan completitud y trazabilidad.</p>
+      <div class="structure-flow">
+
+        <div class="flow-item">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <h3>Introducción</h3>
+            <p>Propósito, alcance, definiciones, referencias y descripción general del documento.</p>
+          </div>
+        </div>
+
+        <div class="flow-connector"></div>
+
+        <div class="flow-item">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <h3>Descripción General</h3>
+            <p>Perspectiva del producto, funciones principales, características de usuarios y restricciones.</p>
+          </div>
+        </div>
+
+        <div class="flow-connector"></div>
+
+        <div class="flow-item">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <h3>Requisitos Específicos</h3>
+            <p>El corazón del documento: todos los requisitos funcionales y no funcionales con trazabilidad.</p>
+          </div>
+        </div>
+
+        <div class="flow-connector"></div>
+
+        <div class="flow-item">
+          <div class="flow-num">4</div>
+          <div class="flow-content">
+            <h3>Apéndices</h3>
+            <p>Modelos, diagramas, glosarios complementarios y referencias adicionales.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EJEMPLO COMPLETO -->
+  <section class="section section-accent" id="ejemplo">
+    <div class="container">
+      <div class="section-label">04 / Caso Real</div>
+      <h2 class="section-title">Ejemplo: Sistema de Biblioteca Digital</h2>
+      <p class="section-desc">Fragmento de SRS aplicado a un sistema real de gestión de biblioteca universitaria.</p>
+
+      <div class="example-tabs">
+        <button class="tab-btn active" data-tab="funcionales">Requisitos Funcionales</button>
+        <button class="tab-btn" data-tab="no-funcionales">No Funcionales</button>
+        <button class="tab-btn" data-tab="caso-uso">Caso de Uso</button>
+      </div>
+
+      <div class="tab-content active" id="tab-funcionales">
+        <div class="req-table">
+          <div class="req-header">
+            <span>ID</span><span>Descripción</span><span>Prioridad</span><span>Estado</span>
+          </div>
+          <div class="req-row">
+            <span class="req-id">RF-001</span>
+            <span>El sistema debe permitir al usuario buscar libros por título, autor o ISBN.</span>
+            <span class="priority high">Alta</span>
+            <span class="status approved">Aprobado</span>
+          </div>
+          <div class="req-row">
+            <span class="req-id">RF-002</span>
+            <span>El sistema debe permitir el préstamo de libros digitales por periodos de 7, 14 o 30 días.</span>
+            <span class="priority high">Alta</span>
+            <span class="status approved">Aprobado</span>
+          </div>
+          <div class="req-row">
+            <span class="req-id">RF-003</span>
+            <span>El sistema debe enviar notificaciones por correo 3 días antes del vencimiento de un préstamo.</span>
+            <span class="priority medium">Media</span>
+            <span class="status review">Revisión</span>
+          </div>
+          <div class="req-row">
+            <span class="req-id">RF-004</span>
+            <span>El sistema debe generar reportes mensuales de libros más prestados por categoría.</span>
+            <span class="priority low">Baja</span>
+            <span class="status pending">Pendiente</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-no-funcionales">
+        <div class="nf-grid">
+          <div class="nf-card">
+            <div class="nf-icon">⚡</div>
+            <h4>Rendimiento</h4>
+            <p><strong>RNF-001:</strong> El sistema debe responder a búsquedas en menos de <strong>1.5 segundos</strong> con hasta 500 usuarios concurrentes.</p>
+          </div>
+          <div class="nf-card">
+            <div class="nf-icon">🔒</div>
+            <h4>Seguridad</h4>
+            <p><strong>RNF-002:</strong> Todas las comunicaciones deben estar cifradas con <strong>TLS 1.3</strong>. Las contraseñas deben almacenarse con hash bcrypt.</p>
+          </div>
+          <div class="nf-card">
+            <div class="nf-icon">🌐</div>
+            <h4>Disponibilidad</h4>
+            <p><strong>RNF-003:</strong> El sistema debe mantener una disponibilidad de <strong>99.5%</strong> mensual, con ventanas de mantenimiento programadas.</p>
+          </div>
+          <div class="nf-card">
+            <div class="nf-icon">♿</div>
+            <h4>Accesibilidad</h4>
+            <p><strong>RNF-004:</strong> La interfaz debe cumplir con estándares <strong>WCAG 2.1 nivel AA</strong> para usuarios con discapacidades visuales.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-caso-uso">
+        <div class="use-case">
+          <div class="uc-header">
+            <span class="uc-id">UC-003</span>
+            <h3>Solicitar Préstamo de Libro Digital</h3>
+          </div>
+          <div class="uc-grid">
+            <div class="uc-field">
+              <label>Actor Principal</label>
+              <p>Usuario registrado (estudiante / docente)</p>
+            </div>
+            <div class="uc-field">
+              <label>Precondición</label>
+              <p>El usuario ha iniciado sesión y el libro está disponible en el catálogo.</p>
+            </div>
+            <div class="uc-field uc-field-wide">
+              <label>Flujo Principal</label>
+              <ol>
+                <li>El usuario busca el libro deseado en el catálogo.</li>
+                <li>El sistema muestra los detalles del libro y botón "Solicitar préstamo".</li>
+                <li>El usuario selecciona el período de préstamo (7, 14 o 30 días).</li>
+                <li>El sistema verifica que el usuario no supere el límite de 3 préstamos activos.</li>
+                <li>El sistema registra el préstamo y envía confirmación por correo.</li>
+                <li>El usuario obtiene acceso al libro en formato digital.</li>
+              </ol>
+            </div>
+            <div class="uc-field">
+              <label>Flujo Alternativo</label>
+              <p>Si el usuario ya tiene 3 préstamos activos, el sistema muestra un mensaje de error y ofrece la opción de reservar el libro para cuando devuelva uno.</p>
+            </div>
+            <div class="uc-field">
+              <label>Postcondición</label>
+              <p>El préstamo queda registrado en el historial del usuario y el contador de copias disponibles se actualiza.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATRIBUTOS DE CALIDAD -->
+  <section class="section" id="atributos">
+    <div class="container">
+      <div class="section-label">05 / Calidad</div>
+      <h2 class="section-title">Atributos de un Buen SRS</h2>
+      <p class="section-desc">Según IEEE 830, un documento SRS de calidad cumple estas características fundamentales.</p>
+      <div class="attributes-list">
+        <div class="attr-item">
+          <div class="attr-bar">
+            <span class="attr-fill" style="--fill: 95%"></span>
+          </div>
+          <div class="attr-info">
+            <h4>Correcto</h4>
+            <p>Cada requisito representa algo que el sistema realmente debe cumplir.</p>
+          </div>
+        </div>
+        <div class="attr-item">
+          <div class="attr-bar">
+            <span class="attr-fill" style="--fill: 90%"></span>
+          </div>
+          <div class="attr-info">
+            <h4>No Ambiguo</h4>
+            <p>Cada requisito tiene una sola interpretación posible para cualquier lector.</p>
+          </div>
+        </div>
+        <div class="attr-item">
+          <div class="attr-bar">
+            <span class="attr-fill" style="--fill: 85%"></span>
+          </div>
+          <div class="attr-info">
+            <h4>Completo</h4>
+            <p>Incluye todos los requisitos significativos y define las respuestas a todas las entradas posibles.</p>
+          </div>
+        </div>
+        <div class="attr-item">
+          <div class="attr-bar">
+            <span class="attr-fill" style="--fill: 88%"></span>
+          </div>
+          <div class="attr-info">
+            <h4>Consistente</h4>
+            <p>No existen conflictos entre requisitos. Todos los términos se usan con el mismo significado.</p>
+          </div>
+        </div>
+        <div class="attr-item">
+          <div class="attr-bar">
+            <span class="attr-fill" style="--fill: 80%"></span>
+          </div>
+          <div class="attr-info">
+            <h4>Verificable</h4>
+            <p>Existe un método finito y reproducible para comprobar que cada requisito se cumple.</p>
+          </div>
+        </div>
+        <div class="attr-item">
+          <div class="attr-bar">
+            <span class="attr-fill" style="--fill: 75%"></span>
+          </div>
+          <div class="attr-info">
+            <h4>Modificable</h4>
+            <p>La estructura permite realizar cambios de forma sistemática sin perder coherencia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo">SRS<span class="dot">.</span>doc</span>
+          <p>Guía de Especificaciones de Software<br />Basada en IEEE Std 830-1998</p>
+        </div>
+        <div class="footer-links">
+          <a href="#que-es">Concepto</a>
+          <a href="#definiciones">Definiciones</a>
+          <a href="#estructura">Estructura</a>
+          <a href="#ejemplo">Ejemplo</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Análisis y Diseño de Sistemas · Universidad</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="JS/script.js"></script>
+</body>
+</html>
